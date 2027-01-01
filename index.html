@@ -153,7 +153,7 @@ try{let v=snap.data();db=v?clean(JSON.parse(v.payload)):{rows:[],base:0};version
 }
 async function commit(data,savedDate){
 if(!ready||busy||!account)return
-const user=account,{storage,storeMod,ref}=cloudApi,expected=formVersion
+const user=account,{storage,storeMod,ref}=cloudApi,expected=formVersion,activeForm=F.onsubmit
 busy=true
 try{
 const payload=JSON.stringify(clean(data));if(new Blob([payload]).size>1000000){alert(msg('Had storan rekod dicapai. Muat turun sandaran.','Ledger full. Download a backup.'));return}
@@ -164,6 +164,7 @@ tx.set(ref,{rev:expected+1,payload})
 })
 if(account!==user)return
 if(version===expected){db=clean(data);version=expected+1;accountUI()}
+if(activeForm!==F.onsubmit){render();return true}
 if(savedDate&&((lo&&savedDate<lo)||(hi&&savedDate>hi)))selectMonth(savedDate.slice(0,7))
 closeForm();return true
 }catch(err){alert(err.message==='conflict'?msg('Rekod telah berubah. Buka semula borang.','Records changed. Reopen the form.'):msg('Tidak dapat menyimpan. Semak sambungan internet.','Save failed. Check your connection.'))}finally{busy=false}
@@ -179,7 +180,7 @@ if(v.worked&&alreadyPaid(rows,i,v.d))return alert((english?'Ice cream pay has al
 v.j=v.worked?(r.j&&r.d===v.d?r.j:5000):0;delete v.worked
 for(let k of keys)if(k!=='j')v[k]=cent(v[k]);v.o=+v.o
 if(v.c>v.s+v.j||v.e>calc(v).z)return alert((english?'Cash exceeds the recorded amount.':'Jumlah tunai melebihi nilai yang direkodkan.'))
-rows[i??rows.length]=v;commit({...db,rows,started:true},v.d)})
+const next=rows.slice();next[i??next.length]=v;commit({...db,rows:next,started:true},v.d)})
 let check=F.elements.worked,dt=F.elements.d
 function refreshWage(){
 let exists=alreadyPaid(rows,i,dt.value)
@@ -188,11 +189,10 @@ if(exists)check.checked=false
 $('wage').textContent=exists?(english?'Pay already recorded':'Upah sudah direkodkan'):r.j&&r.j!==5000&&dt.value===r.d?(english?'Previous entry ':'Rekod lama ')+money(r.j):(english?'RM50 per day':'RM50 sehari')
 }
 dt.oninput=refreshWage;refreshWage()
-if(i!=null)$('remove').onclick=()=>{if(confirm((english?'Delete this entry?':'Padam rekod ini?'))){rows.splice(i,1);commit({...db,rows})}}}
+if(i!=null)$('remove').onclick=()=>{if(busy)return;if(confirm((english?'Delete this entry?':'Padam rekod ini?'))){commit({...db,rows:rows.filter((_,index)=>index!==i)})}}}
 function filterDates(){openForm((english?'Filter dates':'Tapis tarikh'),field('lo',(english?'From':'Dari'),lo,'date')+field('hi',(english?'To':'Hingga'),hi,'date')+(english?'<button type="button" id="clear">All dates</button><button class="hot">Apply</button>':'<button type="button" id="clear">Semua tarikh</button><button class="hot">Terapkan</button>'),v=>{if(v.lo&&v.hi&&v.lo>v.hi)return alert((english?'Check the date range.':'Semak julat tarikh.'));month='';lo=v.lo;hi=v.hi;closeForm()});$('clear').onclick=()=>{selectMonth('');closeForm()}}
 function backup(){openForm((english?'My data':'Data saya'),field('base',db.cut?(english?'Closing cash on 31 Dec (RM)':'Tunai akhir 31 Dis (RM)'):(english?'Opening cash balance (RM)':'Baki awal tunai (RM)'),db.base/100)+(english?'<button class="hot">Save balance</button><small class="wide">':'<button class="hot">Simpan baki</button><small class="wide">')+(db.cut?(english?'Balance after the 31 Dec 2026 shift. Only later cash transactions affect this balance.':'Baki rujukan selepas syif 31 Dis 2026. Hanya tunai selepas tarikh itu mengubah baki.'):(english?'Opening balance is your cash before the first session.':'Baki awal ialah tunai sebelum sesi pertama.'))+(english?' Balance is calculated through the end of the selected period.</small><button type="button" class="wide" id="export">Download backup (':' Baki mengikut tarikh akhir penapis.</small><button type="button" class="wide" id="export">Muat turun sandaran (')+db.rows.length+(english?' sessions)</button><label class="wide">Restore JSON backup<input type="file" id="file" accept=".json"></label><small class="wide">Backups contain your saved entries. Save this file before switching devices or clearing browser data.</small>':' sesi)</button><label class="wide">Pulihkan sandaran JSON<input type="file" id="file" accept=".json"></label><small class="wide">Sandaran hanya mengandungi rekod sebenar. Simpan fail ini sebelum bertukar peranti atau mengosongkan data pelayar.</small>'),v=>commit({...db,base:cent(v.base),started:true}))
 $('export').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='Reizoo-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
-$('file').onchange=async e=>{try{let data=JSON.parse(await e.target.files[0].text()),valid=v=>Number.isSafeInteger(v)&&v>=0;if(!valid(data.base)||!Array.isArray(data.rows)||!data.rows.every(r=>typeof r.d==='string'&&/^\d{4}-\d\d-\d\d$/.test(r.d)&&shift(r.d,0)===r.d&&[r.a,r.b].every(v=>typeof v==='string'&&/^(\d\d:\d\d)?$/.test(v))&&[...keys,'o'].every(k=>valid(r[k]))))throw Error();if(confirm((english?'Replace all entries with ':'Gantikan semua rekod dengan ')+data.rows.length+(english?' sessions from the backup?':' sesi daripada sandaran?')))commit({...data,started:true})}catch{alert((english?'Invalid backup file.':'Fail sandaran tidak sah.'))}}}
+$('file').onchange=async e=>{const owner=account,file=e.target,source=file.files[0];if(!source||busy)return;file.value='';try{let data=JSON.parse(await source.text());if(owner!==account||file!==$('file')||!$('modal').open||busy)return;let valid=v=>Number.isSafeInteger(v)&&v>=0;if(!valid(data.base)||!Array.isArray(data.rows)||!data.rows.every(r=>typeof r.d==='string'&&/^\d{4}-\d\d-\d\d$/.test(r.d)&&shift(r.d,0)===r.d&&[r.a,r.b].every(v=>typeof v==='string'&&/^((?:[01]\d|2[0-3]):[0-5]\d)?$/.test(v))&&[...keys,'o'].every(k=>valid(r[k]))))throw Error();if(confirm((english?'Replace all entries with ':'Gantikan semua rekod dengan ')+data.rows.length+(english?' sessions from the backup?':' sesi daripada sandaran?')))commit({...data,started:true},data.rows.map(r=>r.d).sort().pop())}catch{alert((english?'Invalid backup file.':'Fail sandaran tidak sah.'))}}}
 $('view').innerHTML=document.querySelector('#ledger .fuji').outerHTML.replace(/(id="|href="#|url\(#)/g,'$1cover-');window.onresize=draw;setLang(english);$('en').addEventListener('click',accountUI);$('bm').addEventListener('click',accountUI);connect().catch(()=>$('notice').textContent=msg('Sambungan gagal. Muat semula laman.','Connection failed. Reload the page.'))
 </script></html>
-
