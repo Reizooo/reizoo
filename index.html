@@ -5,9 +5,9 @@ body{font-family:system-ui,sans-serif}nav{background:#fffdfa}b.logo{font:bold 29
 @media(min-width:851px) and (max-width:1080px){.fuji{right:-95px}.heading:after{background:linear-gradient(90deg,#fff0e3 24%,#fff0e3dc 39%,transparent 66%)}.cards article{padding:15px}}
 @media(max-width:850px){.heading{padding:20px;min-height:0;gap:15px;background:linear-gradient(#f8d6d4,#fff0e3 56%)}.fuji{position:relative;width:calc(100% + 40px);height:auto;margin:-20px -20px -15px;order:-1}.heading:after{display:none}.fuji>path:last-child{display:none}.jp{margin:0 0 5px}.heading>div:first-of-type{padding-top:13px}.heading>.flex{flex-wrap:wrap}.cards .value{font-size:24px}}
 @media(max-width:550px){.heading{padding:15px;margin:14px 0;gap:12px}.fuji{width:142%;margin:-15px -15px -12px -37%}.heading>.flex{width:100%;gap:7px}.heading button{font-size:14px;padding:9px 6px;gap:4px;flex:1 1 auto}.heading h1{font-size:26px}.heading .muted{font-size:13px}.cards .value{font-size:clamp(17px,5vw,23px)}.cards article{padding:13px}.cards small{font-size:13px}.jp{font-size:12px}h2{font-size:19px}header{height:60px}}.period{display:flex;align-items:center;gap:8px;margin:0 0 16px;flex-wrap:wrap}.period select{appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23302e49' fill='none' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 13px center;border:1px solid #ded6d4;border-radius:10px;font:600 16px system-ui;color:inherit;padding:10px 38px 10px 14px}.period button{min-height:44px}.period .back{color:#a52e48}.period small{margin-left:auto}@media(max-width:760px){.period small{width:100%}.period select{flex:auto;min-width:0}.period{gap:5px}.period button{padding:9px}.period .back{font-size:13px}}@media(max-width:390px){.period .back{width:100%}}
-.languages{gap:0}.languages button{padding:8px}.languages .on{background:#ae374b;color:white}@media(max-width:480px){header,header .flex{gap:4px}header b.logo{font-size:23px}header svg{width:29px}#save svg{display:none}#save{padding:10px 7px}.languages button{padding:7px}html[lang=en] .heading h1{font-size:26px}}</style>
-<nav><header><b class="logo flex"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#b63e53"/><path d="M3 27L16 13h6l15 14Q20 45 3 27" fill="#fff0df"/><path d="M4 28l11-8 3 2 2-3 4 3 2-2 10 8Q20 45 4 28" fill="#35324c"/><path d="M8 29h24m-19 3h13" stroke="#fff0df"/></svg><span>Rei<em>zoo</em></span></b><div class="flex"><div class="tabs flex languages"><button id="bm" lang="ms" aria-label="Bahasa Melayu" onclick="setLang(false)">BM</button><button id="en" lang="en" aria-label="English" onclick="setLang(true)">EN</button></div><button onclick="backup()" id="save">Data saya</button></div></header></nav>
-<main><div class="row heading"><svg class="fuji" aria-hidden="true" viewBox="0 0 820 250">
+.languages{gap:0}.languages button{padding:8px}.languages .on{background:#ae374b;color:white}@media(max-width:480px){header,header .flex{gap:4px}header b.logo{font-size:23px}header svg{width:29px}#save svg{display:none}#save{padding:10px 7px}.languages button{padding:7px}html[lang=en] .heading h1{font-size:26px}}[hidden]{display:none!important}header{height:auto;min-height:70px;padding-block:10px}#ledger{padding-top:12px}#portal{padding-top:clamp(20px,6vh,80px)}.login{max-width:700px;margin:auto;text-align:center;padding:0;overflow:hidden}.login section{padding:32px 20px}.login h1{font-size:42px}#intro{color:#645f70;max-width:380px;margin:16px auto 24px}#signin{margin:auto;padding:15px 24px;font-size:16px;background:#fff}#signin:before{content:'G';font:bold 21px Arial;color:#3267ca}#signin:disabled{opacity:.55}#view .fuji{position:static;width:130%;height:auto;display:block;margin:0 0 0 -30%}#view .fuji>path:last-child{display:none}#identity{overflow-wrap:anywhere}#notice{color:#ab3749}#save[hidden]{display:none!important}</style>
+<nav><header><b class="logo flex"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#b63e53"/><path d="M3 27L16 13h6l15 14Q20 45 3 27" fill="#fff0df"/><path d="M4 28l11-8 3 2 2-3 4 3 2-2 10 8Q20 45 4 28" fill="#35324c"/><path d="M8 29h24m-19 3h13" stroke="#fff0df"/></svg><span>Rei<em>zoo</em></span></b><div class="flex"><div class="tabs flex languages"><button id="bm" lang="ms" aria-label="Bahasa Melayu" onclick="setLang(false)">BM</button><button id="en" lang="en" aria-label="English" onclick="setLang(true)">EN</button></div><button onclick="backup()" id="save">Data saya</button></div><button id="logout" hidden></button></header></nav>
+<main id="portal"><article class="login"><div id="view"></div><section><span class="jp" lang="ja">日々の記録</span><h1>Rei<em>zoo</em></h1><p id="intro"></p><button id="signin" disabled></button><p id="notice" role="status"></p></section></article></main><main id="ledger" hidden><div class="row"><small id="identity"></small><button id="importLocal" hidden></button></div><div class="row heading"><svg class="fuji" aria-hidden="true" viewBox="0 0 820 250">
 <defs>
 <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#c1b3cc"/><stop offset=".46" stop-color="#ffb3a6"/><stop offset=".74" stop-color="#ffdeae"/><stop offset="1" stop-color="#ec99a0"/></linearGradient>
 <linearGradient id="haze"><stop stop-color="#fff0e3"/><stop offset="1" stop-color="#fff0e3" stop-opacity="0"/></linearGradient>
@@ -56,9 +56,9 @@ const $=id=>document.getElementById(id),F=$('form'),key='hasilku-v1',money=n=>(n
 const paths=['M3 7h18v13H3z M7 4h10M9 13h6m-3-3v6','M3 5h18v15H3z M3 10h18M7 15h4','M3 18l6-7 4 4 8-10m-6 0h6v6','M20 8V5H4v15h16V8H4m16 5h-5v3h5','M3 5h18v16H3zM7 3v5m10-5v5M3 11h18','M4 4h16v16H4zM8 4v6h8V4M8 20v-6h8v6','M4 20l1-5L17 3l4 4L9 19zM14 6l4 4']
 const icon=n=>'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[n]+'"/></svg>'
 $('save').insertAdjacentHTML('afterbegin',icon(5))
-let db=JSON.parse(localStorage.getItem(key)||'{"rows":[],"base":0}'),lo='',hi='',weekly=false,cum=false,points=[]
+let db={rows:[],base:0},lo='',hi='',weekly=false,cum=false,points=[]
 const demo=[]
-try{localStorage.setItem(key,JSON.stringify(db))}catch{}
+
 function calc(r){let g=r.s+r.t+r.j,z=r.p+r.m+r.x;return {g,z,n:g-z,k:r.t+r.c-r.e,o:r.o,s:r.s+r.t,j:r.j}}
 function total(rows){return rows.reduce((a,r)=>{let b=calc(r);for(let k in b)a[k]+=b[k];return a}, {g:0,z:0,n:0,k:0,o:0,s:0,j:0})}
 function group(rows,week){let map=new Map;for(let r of rows){let d=week?shift(r.d,-((new Date(r.d).getUTCDay()+6)%7)):r.d;if(!map.has(d))map.set(d,[]);map.get(d).push(r)}return [...map].map(([d,list])=>({d,...total(list)}))}
@@ -87,7 +87,7 @@ $('sources').innerHTML='<div class="ring" style="background:'+(t.g?'conic-gradie
 $('title').textContent=weekly?(english?'Weekly summary':'Ringkasan mingguan'):(english?'Work history':'Rekod kerja')
 let data=weekly?group(rows,true):rows
 $('records').innerHTML='<table><tr>'+[weekly?(english?'Week (Mon–Sun)':'Minggu (Isnin–Ahad)'):(english?'Date':'Tarikh'),...weekly?[]:[(english?'Time':'Masa')], (english?'Orders':'Order'),'ShopeeFood + tip',(english?'Ice cream':'Aiskrim'),(english?'Gross':'Kasar'),(english?'Spent':'Belanja'),(english?'Net':'Bersih'),''].map(x=>'<th>'+x+'</th>').join('')+'</tr>'+data.reverse().map(r=>{let a=weekly?r:calc(r);return '<tr><td>'+date(r.d,true)+(weekly?' – '+date(shift(r.d,6),true):'</td><td>'+(r.a?r.a+' – '+r.b:'—'))+'</td><td>'+a.o+'</td>'+[a.s,a.j,a.g,a.z].map(v=>'<td>'+money(v)+'</td>').join('')+'<td style="color:#07815e"><b>'+money(a.n)+'</b></td><td>'+(!weekly&&!sample?'<button class="plain" onclick="edit('+db.rows.indexOf(r)+')">'+icon(6)+' Edit</button>':'')+'</td></tr>'}).join('')+'</table>'+(rows.length?'':(english?'<p>No entries for this period.</p>':'<p>Tiada rekod dalam tempoh ini.</p>'))
-$('summary').textContent=(rows.some(r=>r.d.startsWith('2026-12'))?(english?'December 2026 · Net income includes only known costs. Unconfirmed times are marked —. ':'Disember 2026 · Pendapatan bersih mengambil kira kos yang diketahui sahaja. Masa yang belum disahkan ditanda —. '):'')+(sample?'Contoh sahaja. Rekod pertama akan menggantikan semua contoh. ':'')+(days.length?(english?'Average daily net income is ':'Purata bersih sehari ialah ')+money(Math.round(t.n/days.length))+'. ':'')+(english?'Data is stored in this browser. Use My data to back it up.':'Data disimpan dalam pelayar ini. Gunakan Data saya untuk membuat sandaran.')
+$('summary').textContent=(rows.some(r=>r.d.startsWith('2026-12'))?(english?'December 2026 · Net income includes only known costs. Unconfirmed times are marked —. ':'Disember 2026 · Pendapatan bersih mengambil kira kos yang diketahui sahaja. Masa yang belum disahkan ditanda —. '):'')+(sample?'Contoh sahaja. Rekod pertama akan menggantikan semua contoh. ':'')+(days.length?(english?'Average daily net income is ':'Purata bersih sehari ialah ')+money(Math.round(t.n/days.length))+'. ':'')+(english?'Records sync with your account online. Use My data to download a backup.':'Rekod diselaraskan dalam talian mengikut akaun. Gunakan Data saya untuk memuat turun sandaran.')
 let g=0,n=0;points=days.map(a=>({...a,g:cum?g+=a.g:a.g,n:cum?n+=a.n:a.n}));draw()
 }
 function draw(){
@@ -101,9 +101,75 @@ s+='<path d="'+path+'" stroke="'+color+'" fill="none" stroke-width="3" stroke-li
 points.forEach((a,i)=>{if(points.length<32)s+='<circle cx="'+x(i)+'" cy="'+y(a[k])+'" r="4" stroke="'+color+'" fill="white" stroke-width="2"/>';if(k==='n'&&i%Math.ceil(points.length*56/(r-l))===0)s+='<text text-anchor="middle" x="'+x(i)+'" y="237">'+date(a.d)+'</text>'})}}
 el.innerHTML=s+'</svg><div id="tip" hidden></div>';el.onpointermove=el.onpointerdown=e=>{if(!points.length)return;let i=Math.min(points.length-1,Math.max(0,Math.round((e.clientX-el.getBoundingClientRect().left-l)/(r-l)*(points.length-1)))),a=points[i],b=$('tip');b.hidden=false;b.style.left=Math.max(0,Math.min(w-155,x(i)-60))+'px';b.innerHTML=date(a.d,true)+(english?'<br>Gross ':'<br>Kasar ')+money(a.g)+(english?'<br>Net ':'<br>Bersih ')+money(a.n)};el.onpointerleave=()=>$('tip').hidden=true}
 const field=(name,title,v='',type='number')=>'<label>'+title+'<input name="'+name+'" type="'+type+'" value="'+v+'" '+(type==='number'?'min="0" placeholder="0" step="'+(name==='o'?1:.01)+'"':'')+'></label>'
-function openForm(title,body,submit){$('heading').textContent=title;F.innerHTML=body;F.onsubmit=e=>{e.preventDefault();submit(Object.fromEntries(new FormData(F)))};$('modal').showModal()}
+function openForm(title,body,submit){formVersion=version;$('heading').textContent=title;F.innerHTML=body;F.onsubmit=e=>{e.preventDefault();submit(Object.fromEntries(new FormData(F)))};$('modal').showModal()}
 function closeForm(){$('modal').close();render()}
-function commit(data,savedDate){try{localStorage.setItem(key,JSON.stringify(data))}catch{alert((english?'Could not save. Check browser permissions and available storage.':'Simpanan gagal. Semak ruang dan kebenaran pelayar.'));return}db=data;if(savedDate&&((lo&&savedDate<lo)||(hi&&savedDate>hi)))selectMonth(savedDate.slice(0,7));closeForm()}
+let account=null,version=0,stopWatch=null,formVersion=0,ready=false,busy=false
+const msg=(ms,en)=>english?en:ms
+function clean(data){
+if(!data||!Array.isArray(data.rows)||!Number.isSafeInteger(data.base)||data.base<0)throw Error()
+return {base:data.base,cut:data.cut===true,started:true,rows:data.rows.map(r=>{
+if(typeof r.d!=='string'||!/^\d{4}-\d\d-\d\d$/.test(r.d)||shift(r.d,0)!==r.d||![r.a,r.b].every(v=>typeof v==='string'&&/^(\d\d:\d\d)?$/.test(v)))throw Error()
+const row={d:r.d,a:r.a,b:r.b}
+for(const k of [...keys,'o']){if(!Number.isSafeInteger(r[k])||r[k]<0)throw Error();row[k]=r[k]}
+return row
+})}}
+function accountUI(){
+$('portal').hidden=!!account&&ready
+$('ledger').hidden=!account||!ready
+$('save').hidden=!account||!ready
+$('logout').hidden=!account
+$('signin').hidden=!!account
+$('identity').textContent=account?account.email:''
+$('signin').textContent=msg('Teruskan dengan Google','Continue with Google')
+$('logout').textContent=msg('Log keluar','Sign out')
+$('intro').textContent=msg('Log masuk untuk akses rekod peribadi di semua peranti.','Sign in to access your private records across devices.')
+$('notice').textContent=account&&!ready?msg('Menyambung ke akaun…','Connecting to account…'):''
+$('importLocal').hidden=!ready||!localStorage.getItem(key)||localStorage.getItem(key+'-imported')==='yes'||!!db.rows.length||version>0
+$('importLocal').textContent=msg('Import rekod lama pelayar ini','Import previous browser records')
+}
+let cloudApi
+async function connect(){
+accountUI()
+const url='https://www.gstatic.com/firebasejs/11.10.0/firebase-'
+const [appMod,authMod,storeMod]=await Promise.all(['app','auth','firestore'].map(k=>import(url+k+'.js')))
+const app=appMod.initializeApp({apiKey:"AIzaSyD36DlQovK8YxAk6j8FNMwGdINzfd2cdZA",authDomain:"reizoo-72aeb.firebaseapp.com",projectId:"reizoo-72aeb",appId:"1:1091009123502:web:41abb85b7529dfed5d093f"}),auth=authMod.getAuth(app),storage=storeMod.getFirestore(app)
+await authMod.setPersistence(auth,authMod.browserSessionPersistence)
+const provider=new authMod.GoogleAuthProvider()
+provider.setCustomParameters({prompt:'select_account'})
+$('signin').disabled=false
+$('signin').onclick=async()=>{try{await authMod.signInWithPopup(auth,provider)}catch{alert(msg('Log masuk gagal. Benarkan tetingkap timbul dan cuba lagi.','Sign-in failed. Allow pop-ups and try again.'))}}
+$('logout').onclick=()=>authMod.signOut(auth)
+authMod.onAuthStateChanged(auth,user=>{
+stopWatch?.();$('modal').close();F.replaceChildren();db={rows:[],base:0};version=0;ready=false;account=user;selectMonth(current());render();accountUI()
+if(!user)return
+let ref=storeMod.doc(storage,'ledgers',user.uid)
+cloudApi={storage,storeMod,ref}
+function fail(){if(account!==user)return;ready=false;accountUI();$('notice').textContent=msg('Tidak dapat membaca rekod. Muat semula laman.','Cannot read records. Reload the page.')}
+stopWatch=storeMod.onSnapshot(ref,{includeMetadataChanges:true},snap=>{
+if(account!==user||snap.metadata.hasPendingWrites||snap.metadata.fromCache)return
+try{let v=snap.data();db=v?clean(JSON.parse(v.payload)):{rows:[],base:0};version=v?.rev||0;ready=true;accountUI();render()}catch{fail()}
+},fail)
+})
+}
+async function commit(data,savedDate){
+if(!ready||busy||!account)return
+const user=account,{storage,storeMod,ref}=cloudApi,expected=formVersion
+busy=true
+try{
+const payload=JSON.stringify(clean(data));if(new Blob([payload]).size>1000000){alert(msg('Had storan rekod dicapai. Muat turun sandaran.','Ledger full. Download a backup.'));return}
+await storeMod.runTransaction(storage,async tx=>{
+const snap=await tx.get(ref)
+if(account!==user||(snap.data()?.rev||0)!==expected)throw Error('conflict')
+tx.set(ref,{rev:expected+1,payload})
+})
+if(account!==user)return
+if(version===expected){db=clean(data);version=expected+1;accountUI()}
+if(savedDate&&((lo&&savedDate<lo)||(hi&&savedDate>hi)))selectMonth(savedDate.slice(0,7))
+closeForm();return true
+}catch(err){alert(err.message==='conflict'?msg('Rekod telah berubah. Buka semula borang.','Records changed. Reopen the form.'):msg('Tidak dapat menyimpan. Semak sambungan internet.','Save failed. Check your connection.'))}finally{busy=false}
+}
+$('importLocal').onclick=()=>{if(!ready||db.rows.length||version>0)return;const source=localStorage.getItem(key);let old;try{old=clean(JSON.parse(source))}catch{alert(msg('Data lama tidak sah.','Invalid local data.'));return};if(confirm(msg('Salin rekod pelayar ini ke ','Copy browser records to ')+account.email+'?')){formVersion=version;commit(old).then(ok=>{if(ok){localStorage.setItem(key+'-imported','yes');accountUI()}})}}
+
 const keys=['s','t','j','p','m','x','c','e'],cent=v=>Math.round(Number(v)*100)
 function alreadyPaid(rows,i,d){return rows.some((row,index)=>index!==i&&row.d===d&&row.j>0)}
 function edit(i){let r=db.rows[i]||{d:month&&month!==current()?lo:today()},rows=db.rows.slice()
@@ -127,5 +193,6 @@ function filterDates(){openForm((english?'Filter dates':'Tapis tarikh'),field('l
 function backup(){openForm((english?'My data':'Data saya'),field('base',db.cut?(english?'Closing cash on 31 Dec (RM)':'Tunai akhir 31 Dis (RM)'):(english?'Opening cash balance (RM)':'Baki awal tunai (RM)'),db.base/100)+(english?'<button class="hot">Save balance</button><small class="wide">':'<button class="hot">Simpan baki</button><small class="wide">')+(db.cut?(english?'Balance after the 31 Dec 2026 shift. Only later cash transactions affect this balance.':'Baki rujukan selepas syif 31 Dis 2026. Hanya tunai selepas tarikh itu mengubah baki.'):(english?'Opening balance is your cash before the first session.':'Baki awal ialah tunai sebelum sesi pertama.'))+(english?' Balance is calculated through the end of the selected period.</small><button type="button" class="wide" id="export">Download backup (':' Baki mengikut tarikh akhir penapis.</small><button type="button" class="wide" id="export">Muat turun sandaran (')+db.rows.length+(english?' sessions)</button><label class="wide">Restore JSON backup<input type="file" id="file" accept=".json"></label><small class="wide">Backups contain your saved entries. Save this file before switching devices or clearing browser data.</small>':' sesi)</button><label class="wide">Pulihkan sandaran JSON<input type="file" id="file" accept=".json"></label><small class="wide">Sandaran hanya mengandungi rekod sebenar. Simpan fail ini sebelum bertukar peranti atau mengosongkan data pelayar.</small>'),v=>commit({...db,base:cent(v.base),started:true}))
 $('export').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='Reizoo-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 $('file').onchange=async e=>{try{let data=JSON.parse(await e.target.files[0].text()),valid=v=>Number.isSafeInteger(v)&&v>=0;if(!valid(data.base)||!Array.isArray(data.rows)||!data.rows.every(r=>typeof r.d==='string'&&/^\d{4}-\d\d-\d\d$/.test(r.d)&&shift(r.d,0)===r.d&&[r.a,r.b].every(v=>typeof v==='string'&&/^(\d\d:\d\d)?$/.test(v))&&[...keys,'o'].every(k=>valid(r[k]))))throw Error();if(confirm((english?'Replace all entries with ':'Gantikan semua rekod dengan ')+data.rows.length+(english?' sessions from the backup?':' sesi daripada sandaran?')))commit({...data,started:true})}catch{alert((english?'Invalid backup file.':'Fail sandaran tidak sah.'))}}}
-window.onresize=draw;setLang(english)
+$('view').innerHTML=document.querySelector('#ledger .fuji').outerHTML.replace(/(id="|href="#|url\(#)/g,'$1cover-');window.onresize=draw;setLang(english);$('en').addEventListener('click',accountUI);$('bm').addEventListener('click',accountUI);connect().catch(()=>$('notice').textContent=msg('Sambungan gagal. Muat semula laman.','Connection failed. Reload the page.'))
 </script></html>
+
